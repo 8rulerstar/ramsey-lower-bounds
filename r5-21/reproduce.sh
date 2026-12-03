@@ -5,8 +5,8 @@
 # The independent-set side of the glued graphs is not checked directly (see README).
 set -e
 cd "$(dirname "$0")"
-if command -v shasum >/dev/null 2>&1; then SHA="shasum -a 256"; else SHA=sha256sum; fi
-$SHA -c SHA256SUMS
+sha256() { if command -v shasum >/dev/null 2>&1; then shasum -a 256 "$@"; else sha256sum "$@"; fi; }
+sha256 -c SHA256SUMS
 cc -O3 -o verify verify.c
 cc -O3 -o vpar vpar.c
 ./vpar 5 R5_21_447.txt 0 0 447                           # no K5 (all roots)
@@ -17,11 +17,18 @@ if [ -f r55_42some.g6 ]; then
   echo "rebuilt graph matches R5_21_444.txt"
   ./vpar 5 G384.txt 0 0 384                              # G384: no K5
   ./vpar 17 G384.txt 1 0 384                             # G384: no independent 17-set (about 1.5 minutes)
-  ./verify 5 5 H42.txt                                   # graph number 2: no K5, no independent 5-set
+  ./verify 5 5 H42.txt                                   # graph number 2 (444-vertex graph): no K5, no independent 5-set
   python3 thm3_check.py 5 G384.txt r55_42some.g6:28 common_part_447.txt rebuilt447.txt   # checker 1
   cmp rebuilt447.txt R5_21_447.txt || { echo "FAIL: rebuilt 447-vertex graph differs"; exit 1; }
   echo "rebuilt graph matches R5_21_447.txt"
   python3 check447.py G384.txt r55_42some.g6 28 common_part_447.txt R5_21_447.txt          # checker 2
+  python3 -c "import sys; s=[l.strip() for l in open('r55_42some.g6') if l.strip()][28]; n=ord(s[0])-63
+b=iter([(ord(c)-63>>(5-i))&1 for c in s[1:] for i in range(6)]); A=[[0]*n for _ in range(n)]
+for j in range(1,n):
+    for i in range(j):
+        if next(b): A[i][j]=A[j][i]=1
+open('H42_28.txt','w').write(str(n)+'\\n'+'\\n'.join(''.join(map(str,r)) for r in A)+'\\n')"
+  ./verify 5 5 H42_28.txt                                # graph number 28: no K5, no independent 5-set
 else
   echo "r55_42some.g6 not found: skipping the rebuilds and the hypothesis checks (see README)"
 fi

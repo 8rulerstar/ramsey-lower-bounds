@@ -5,17 +5,17 @@
 **R(5,21) >= 448.**
 
 Earlier values: the dynamic survey *Small Ramsey Numbers* (S. P. Radziszowski, Electron. J. Combin. DS1, revision #18,
-2026) lists R(5,21) >= 441 in Table IIa (from 2.3.i). This folder gave R(5,21) >= 445 on 2026-11-11 (`R5_21_444.txt`,
+2026, https://doi.org/10.37236/21) lists R(5,21) >= 441 in Table IIa (from 2.3.i). This folder gave R(5,21) >= 445 on 2026-11-11 (`R5_21_444.txt`,
 kept below as history). Peter J. Chrisbacher gave R(5,21) >= 447 on 2026-11-23 with a 446-vertex graph built the same
 way with a 20-vertex common part, and pointed out that the full condition of the theorem allows larger common parts
 than the triangle-free shorthand used here before
-([Petebacher/ramsey-r5-20-21](https://github.com/Petebacher/ramsey-r5-20-21), CC BY 4.0; no file of that repository is
-used here). The new graph uses a 21-vertex common part.
+([Petebacher/ramsey-r5-20-21](https://github.com/Petebacher/ramsey-r5-20-21), graphs and text CC BY 4.0; no file of that
+repository is used here). The new graph uses a 21-vertex common part.
 
 ## The theorem
 
 X. Xu, Z. Shao and S. P. Radziszowski, *More constructive lower bounds on classical Ramsey numbers*, SIAM J. Discrete
-Math. 25 (2011) 394-400, Theorem 3 (the general form of DS1 2.3.h): let k >= 4, G a (k,s)-graph and H a (k,t)-graph,
+Math. 25 (2011) 394-400, Theorem 3 (the general form of DS1 2.3.h): let k >= 4 and s, t >= 2, G a (k,s)-graph and H a (k,t)-graph,
 and M a graph isomorphic to induced subgraphs of both. If V(M) splits into two nonempty parts W1, W2 such that for
 i = 1, 2 and every vertex v of M outside W_i the graph M[W_i + v] has no K_{k-1}, then
 R(k, s+t-1) >= n(G) + n(H) + n(M) + 1.
@@ -26,19 +26,23 @@ For k = 5 the condition says that every K4 of M has exactly two vertices in each
 The glued graph F has vertex set V(G) + V(H) + W, where W holds a copy w_x of every vertex x of M. Edges: those of G and
 of H; w_x w_y when x, y are adjacent in M and lie in the same part; w_x is joined to every neighbour in G of the G-copy
 g(x) of x and to every neighbour in H of the H-copy h(x); and the matching g(x) h(x). `thm3_check.py` and `check447.py`
-both build F this way from the inputs, and both rebuilds equal `R5_21_447.txt`.
+both build F this way from the inputs, and both rebuilds equal `R5_21_447.txt`. Vertex order in the file: G384 is
+0-383, H42 is 384-425, and w_x is 426 + (position of x in `common_part_447.txt`).
 
 ## Ingredients
 
-- G384: a (5,17)-graph on 384 vertices: the cubic-residue colouring of Mathon for p = 127 (in the form of Xu and
-  Radziszowski, EJC 16 (2009) #N1), one colour, on 3p + 3 vertices (`build.py` has the exact rule; the same graph as
-  for the 444-vertex graph). Xu, Shao and Radziszowski used a 387-vertex extension of it; I could not reproduce that
+- G384: a (5,17)-graph on 384 vertices: one colour of the cubic-residue colouring of Mathon for p = 127 (R. Mathon,
+  J. Combin. Theory Ser. B 42 (1987) 122-127), in the form of Xu and Radziszowski, *An improvement to Mathon's
+  cyclotomic Ramsey colorings*, EJC 16 (2009) #N1, on 3p + 3 vertices. Vertices U = (0, beta^i) and V = (beta^i, a)
+  for i = 0, 1, 2 and a in Z_127, beta = 3. Two vertices (x, y), (s, t) outside U x U are adjacent when x t - y s is a
+  nonzero cube mod 127 or is 0; inside U only u0 u2 is an edge. `build.py` lines 13-24 is the exact rule. It is the
+  same graph as for the 444-vertex graph. Xu, Shao and Radziszowski used a 387-vertex extension of it; I could not reproduce that
   extension, so the smaller graph is used.
 - H42: graph number 28 (0-based line index, not complemented) of B. D. McKay's list of 328 graphs on 42 vertices with
   no K5 and no independent 5-set ([r55_42some.g6](https://users.cecs.anu.edu.au/~bdm/data/ramsey.html), not included
   here).
-- M: 21 vertices (`common_part_447.txt`: `h` lists the vertices of H42, `g` their images in G384, `side` the part,
-  0 = W1, 1 = W2). M has 94 edges and 18 copies of K4, each with two vertices in each part; W1 (11 vertices) has no
+- M: 21 vertices (`common_part_447.txt`, one line with three fields: `h` lists the vertices of H42, `g` their images in G384
+  in the same order, `side` the part, 0 = W1, 1 = W2). M has 94 edges and 18 copies of K4, each with two vertices in each part; W1 (11 vertices) has no
   triangle, W2 (10 vertices) has one, so the shorthand "both parts triangle-free" does not hold. Found by a
   branch-and-bound search for a common induced subgraph, run over 71 of the 656 graphs and complements of the list;
   larger common parts may exist.
@@ -48,8 +52,7 @@ both build F this way from the inputs, and both rebuilds equal `R5_21_447.txt`.
 1. **No K5 in the 447-vertex graph**, by two programs: `vpar` over all 447 roots, and the bitset clique search of
    `check447.py` (it walks all 1,155,527 copies of K4 and finds no K5).
 2. **Hypotheses**: G384 has no K5 and no independent 17-set (`vpar`, all roots, 3.5e8 nodes, 75 s); H42 has no K5
-   and no independent 5-set (`check447.py`; `verify` was also run on it on 2026-12-03, and `reproduce.sh` runs
-   `verify` on graph number 2 of the earlier construction); M is an induced subgraph of both; the condition
+   and no independent 5-set (`verify` and `check447.py`); M is an induced subgraph of both; the condition
    on the parts holds. The last two are checked by two separately written programs, `thm3_check.py` (all 4-subsets
    of W_i + v, as the theorem states it) and `check447.py` (every K4 of M meets each part in two vertices).
 3. **Not done: a direct check that the 447-vertex graph has no independent set of size 21.** This side follows from
@@ -75,7 +78,7 @@ h(x), which is in I, and the two sets of added vertices come from different part
 The same argument with G and H exchanged shows that B is independent in H. So
 |I| <= alpha(G384) + alpha(H42) <= 16 + 4 = 20. (The inequality alpha(F) <= alpha(G) + alpha(H) was also compared with
 a brute force on 3000 random small instances with arbitrary common parts and splits; no counterexample, and the same
-test finds violations at once when the edges from w_x to H are left out. That script is not included.)
+test finds violations at once when the edges from w_x to H are left out: `alpha_bruteforce.py`.)
 
 ## Quick start
 
@@ -88,7 +91,9 @@ sh reproduce.sh      # put r55_42some.g6 next to it to also rebuild and check th
 | file | content |
 |---|---|
 | `R5_21_447.txt` | the 447-vertex graph: first line 447, then the adjacency matrix |
-| `common_part_447.txt` | M as pairs (H42 vertex, G384 vertex) and the split |
+| `common_part_447.txt` | M: its vertices in H42, their images in G384, and the split |
+| `R5_21_444.txt`, `common_part.txt` | the earlier 444-vertex graph and its common part (history, below) |
+| `alpha_bruteforce.py` | brute-force test of alpha(F) <= alpha(G) + alpha(H) on small random instances |
 | `thm3_check.py` | checker 1: the condition of Theorem 3, and a rebuild of the glued graph |
 | `check447.py` | checker 2, written separately: induced copy, the K4 form of the condition, rebuild, no K5 in H42 and F, no independent 5-set in H42 |
 | `build.py` | G384, and the 444-vertex graph below |
