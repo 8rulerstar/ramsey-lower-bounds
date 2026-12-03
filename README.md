@@ -64,7 +64,7 @@ folder has the statement and a written proof; the proofs have not yet been read 
 | R(7,18) >= 827 | 797 | 826 vertices, theorem P | [`triple-gluing`](triple-gluing) |
 | R(7,17) >= 736 | 729 | 735 vertices, theorem H | [`triple-gluing`](triple-gluing) |
 | R(6,16) >= 454 | 434 | 453 vertices, theorem H, three copies of P(101) | [`r6-16`](r6-16) |
-| R(5,21) >= 445 | 441 | 444 vertices, Theorem 3 of Xu, Shao, Radziszowski (2011) with a common part found by search; independent side by that published theorem | [`r5-21`](r5-21) |
+| R(5,21) >= 448 | 441 (447: Chrisbacher, 2026-11, not in DS1 rev. 18) | 447 vertices, Theorem 3 of Xu, Shao, Radziszowski (2011), full condition, with a 21-vertex common part found by search; independent side by that theorem and a short argument written out in the folder | [`r5-21`](r5-21) |
 | R(7,12) >= 420 | 417 | 419 vertices, DS1 2.3.h with a newer input graph; independent side by direct search | [`r7-12`](r7-12) |
 | R(3,3,16) >= 293 | 291 (Table XIb) | 3-colouring of K_292 (DS1 6.2.g), all three colours checked by direct search | [`r3-3-16`](r3-3-16) |
 
