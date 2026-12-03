@@ -104,6 +104,7 @@ Please cite the Zenodo record, all versions: DOI [10.5281/zenodo.24128875](https
 
 | bound | superseded by | folder |
 |---|---|---|
+| R(5,21) >= 445 | 448 | [`r5-21`](r5-21) (section "History") |
 | R(8,19) >= 1239 | 1267, then 1429 | [`r8-19`](r8-19) |
 | R(8,19) >= 1267 | 1429 | [`triple-gluing`](triple-gluing) |
 | R(7,18) >= 826 | 827 | [`triple-gluing`](triple-gluing) |
