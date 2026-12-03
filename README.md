@@ -14,7 +14,7 @@ partial results (section "Nonexistence results"). None of them is a bound.
 
 - **R(7,16) >= 708** (DS1 rev. 18: 629) and **R(8,19) >= 1429** (1237), from theorem D (heptagon gluing).
 - **R(6,16) >= 454** (434), **R(7,17) >= 736** (729), **R(7,19) >= 919** (908), from triple gluing (theorem H); also R(7,18) >= 827 (797).
-- **R(8,18) >= 1133** (1049; google-research 1052), from theorem DG.
+- **R(8,18) >= 1134** (1133 in the earlier DG construction), using a common induced subgraph on 102 vertices.
 - In cells the survey does not list: **R(8,25) >= 2449** (2049 is the best value I could derive from published results),
   from theorem D12; **R(7,20) >= 933** (931 from known results).
 
@@ -50,15 +50,18 @@ folder has the statement and a written proof; the proofs have not yet been read 
 | D1 (two-graph version of D) | R(k+1, p+q-1) >= n_1+n_2+2m+1, any common M, k >= 4 (contains DS1 2.3.i) | [`r8-12`](r8-12) |
 | D12 | R(k+1, 4s-3) >= 12R(k,s) - 11, k >= 4 (copies of one graph) | [`twelve-copies`](twelve-copies) |
 | DG | general copy patterns containing D, D1, D12; e.g. R(k+1, 2p+q-2) >= 4n_H + n_G + 2m + 1 | [`general-gluing`](general-gluing) |
+| DG with a seven-position layer | R(k+1, 3p+q-3) >= 7n_H + n_G + 4m + 1 for k >= 4 | [`seven-position-gluing`](seven-position-gluing) |
 
 ## Current bounds
 
 | bound | previous | graph | folder |
 |---|---|---|---|
 | R(8,25) >= 2449 | not in DS1 rev. 18 (2049, best value I could derive) | 2448 vertices, theorem D12, twelve copies of the 204-vertex (7,7)-graph H204 | [`twelve-copies`](twelve-copies) |
+| R(8,24) >= 1950 | outside DS1 rev. 18 Table IIa | 1949 vertices, seven-position layer over a 102-vertex common part | [`seven-position-gluing`](seven-position-gluing) |
+| R(8,20) >= 1459 | outside DS1 rev. 18 Table IIa | seven-position layer with H204 and a common 6-clique | [`seven-position-gluing`](seven-position-gluing) |
 | R(8,19) >= 1429 | 1237 | 1428 vertices, theorem D, three copies of H204c (the complement of H204) | [`seven-copies`](seven-copies) |
 | R(7,16) >= 708 | 629 | 707 vertices, theorem D, three copies of P(101) | [`seven-copies`](seven-copies) |
-| R(8,18) >= 1133 | 1049; 1052 (google-research) | 1132 vertices, theorem DG: H204 as a layer on four positions and a (7,6)-graph as a side, glued along P(101) | [`general-gluing`](general-gluing) |
+| R(8,18) >= 1134 | [1133](general-gluing) | 1133 vertices, four-position layer with H204 and G113cone sharing 102 vertices | [`seven-position-gluing`](seven-position-gluing) |
 | R(7,20) >= 933 | not in DS1 rev. 18 (931 from known results) | 932 vertices, theorem H | [`triple-gluing`](triple-gluing) |
 | R(7,19) >= 919 | 908 | 918 vertices, theorem H | [`triple-gluing`](triple-gluing) |
 | R(7,18) >= 827 | 797 | 826 vertices, theorem P | [`triple-gluing`](triple-gluing) |
@@ -70,7 +73,9 @@ folder has the statement and a written proof; the proofs have not yet been read 
 
 ## How the results are checked
 
-For every graph the clique side (no clique of the forbidden size) is checked by exhaustive search (`vpar`, all roots). For the graphs from
+In [seven-position-gluing](seven-position-gluing), the checker verifies both adjacency matrices against the construction, the two input graphs, the label colourings and the clique bound on three fibres. The 1133-vertex graph also passed a direct search for 8-cliques over all roots.
+
+For the earlier graph files the clique side (no clique of the forbidden size) is checked by exhaustive search (`vpar`, all roots). For the graphs from
 theorems H, P, D, D1, D12 and DG the independent side is checked, in addition to the written proof, by an exhaustive
 certificate on the graph file: a program verifies, for every pair of elements that can lie together in an independent set,
 the conditions of the proof's assignment, so the bound on the independence number does not rest on the written argument
