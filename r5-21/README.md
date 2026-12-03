@@ -32,15 +32,19 @@ both build F this way from the inputs, and both rebuilds equal `R5_21_447.txt`. 
 ## Ingredients
 
 - G384: a (5,17)-graph on 384 vertices: one colour of the cubic-residue colouring of Mathon for p = 127 (R. Mathon,
-  J. Combin. Theory Ser. B 42 (1987) 122-127), in the form of Xu and Radziszowski, *An improvement to Mathon's
-  cyclotomic Ramsey colorings*, EJC 16 (2009) #N1, on 3p + 3 vertices. Vertices U = (0, beta^i) and V = (beta^i, a)
-  for i = 0, 1, 2 and a in Z_127, beta = 3. Two vertices (x, y), (s, t) outside U x U are adjacent when x t - y s is a
+  *Lower bounds for Ramsey numbers and association schemes*, J. Combin. Theory Ser. B 42 (1987) 122-127), restricted
+  to 3p + 3 of the 3p + 6 vertices of the form of Xu and Radziszowski, *An improvement to Mathon's cyclotomic Ramsey
+  colorings*, EJC 16 (2009) #N1. Vertices, in this order: u_i = (0, beta^i) for i = 0, 1, 2 (numbers 0-2), then
+  (beta^i, a) for i = 0, 1, 2 and a = 0, ..., 126 (number 3 + 127 i + a), with beta = 3. Two vertices (x, y), (s, t) outside U x U are adjacent when x t - y s is a
   nonzero cube mod 127 or is 0; inside U only u0 u2 is an edge. `build.py` lines 13-24 is the exact rule. It is the
-  same graph as for the 444-vertex graph. Xu, Shao and Radziszowski used a 387-vertex extension of it; I could not reproduce that
-  extension, so the smaller graph is used.
+  same graph as for the 444-vertex graph. Xu, Shao and Radziszowski used a 387-vertex extension of it. Built as I
+  read Fig. 1 of the 2009 paper, that extension has an independent 17-set in every colour, however the special edges
+  are coloured (also reported in [chrispbsmolen/ramsey-witnesses](https://github.com/chrispbsmolen/ramsey-witnesses),
+  `phase2/NOTES.md`), so the 384-vertex graph is used.
 - H42: graph number 28 (0-based line index, not complemented) of B. D. McKay's list of 328 graphs on 42 vertices with
   no K5 and no independent 5-set ([r55_42some.g6](https://users.cecs.anu.edu.au/~bdm/data/ramsey.html), not included
-  here).
+  here; the copy used has sha256 067902e853d87b49bcef0d1d4c0e3bbadd238ee18bc65341b079a3ca4780eccb, 328 lines,
+  downloaded in November 2026, and `reproduce.sh` checks it).
 - M: 21 vertices (`common_part_447.txt`, one line with three fields: `h` lists the vertices of H42, `g` their images in G384
   in the same order, `side` the part, 0 = W1, 1 = W2). M has 94 edges and 18 copies of K4, each with two vertices in each part; W1 (11 vertices) has no
   triangle, W2 (10 vertices) has one, so the shorthand "both parts triangle-free" does not hold. Found by a
@@ -58,7 +62,9 @@ both build F this way from the inputs, and both rebuilds equal `R5_21_447.txt`. 
 3. **Not done: a direct check that the 447-vertex graph has no independent set of size 21.** This side follows from
    the theorem. It also follows from the short argument below, which uses only the construction, the induced copies of M
    and the two computed independence bounds, and not the condition on M (that condition is what keeps F free of K5, and that is
-   checked directly in item 1).
+   checked directly in item 1). Chrisbacher checked the independent side of his 446-vertex graph directly by
+   exhaustive search; that has not been done for this 447-vertex graph. A tabu search in review found independent
+   sets of size 20 and none of size 21, which is consistent but proves nothing.
 4. The checkers and scripts were written by me with the help of an AI coding assistant (Claude).
 
 **Independent side.** Let I be an independent set of F. Put I_G = I ∩ V(G), I_H = I ∩ V(H), and
@@ -78,7 +84,8 @@ h(x), which is in I, and the two sets of added vertices come from different part
 The same argument with G and H exchanged shows that B is independent in H. So
 |I| <= alpha(G384) + alpha(H42) <= 16 + 4 = 20. (The inequality alpha(F) <= alpha(G) + alpha(H) was also compared with
 a brute force on 3000 random small instances with arbitrary common parts and splits; no counterexample, and the same
-test finds violations at once when the edges from w_x to H are left out: `alpha_bruteforce.py`.)
+test finds violations at once when the edges from w_x to H are left out: `alpha_bruteforce.py` and
+`alpha_bruteforce.py --control`.)
 
 ## Quick start
 

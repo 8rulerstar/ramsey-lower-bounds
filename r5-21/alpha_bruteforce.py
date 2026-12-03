@@ -1,6 +1,8 @@
 """Brute-force test: alpha(F) <= alpha(G) + alpha(H) for the Theorem 3 construction (F as in README), with random
-small G, H, any common induced M and any split. Usage: python3 alpha_bruteforce.py  (about a minute)"""
-import random, itertools
+small G, H, any common induced M and any split. Usage: python3 alpha_bruteforce.py [--control]  (under a second)
+--control leaves out the edges from w_x to H; the test must then report a violation (exit 1)."""
+import random, itertools, sys
+control = "--control" in sys.argv
 def alpha(A):
     n = len(A); N = [sum(1 << j for j in range(n) if A[i][j]) for i in range(n)]; best = 0
     def rec(c, cand, s):
@@ -34,10 +36,10 @@ for trial in range(3000):
         for j in range(nG):
             if G[g[a]][j]: e(w, j)
         for j in range(nH):
-            if H[h[a]][j]: e(w, nG + j)
+            if H[h[a]][j] and not control: e(w, nG + j)
         for b in range(a):
             if side[a] == side[b] and G[g[a]][g[b]]: e(w, nG + nH + b)
     aF, aG, aH = alpha(F), alpha(G), alpha(H)
-    assert aF <= aG + aH, (trial, aF, aG, aH)
+    if aF > aG + aH: print("violation at trial", trial, "alpha(F), alpha(G), alpha(H) =", aF, aG, aH); sys.exit(1)
     tested += 1; tight += aF == aG + aH
 print("tested", tested, "all alpha(F) <= alpha(G)+alpha(H); equality in", tight)

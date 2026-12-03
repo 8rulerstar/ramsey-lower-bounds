@@ -29,7 +29,8 @@ def loadH(spec):
 k = int(sys.argv[1]); G = readtxt(sys.argv[2]); H = loadH(sys.argv[3])
 f = dict(x.split("=") for x in open(sys.argv[4]).read().split())
 hs = [int(x) for x in f["h"].split(",")]; gs = [int(x) for x in f["g"].split(",")]; sd = [int(c) for c in f["side"]]
-m = len(hs); assert len(gs) == m == len(sd)
+m = len(hs)
+if not len(gs) == m == len(sd): print("FAIL spec shape"); sys.exit(1)
 ok = True
 if len(set(hs)) != m or len(set(gs)) != m: print("FAIL (a) repeated vertex"); ok = False
 bad = [(i, j) for i in range(m) for j in range(i + 1, m) if H[hs[i]][hs[j]] != G[gs[i]][gs[j]]]
