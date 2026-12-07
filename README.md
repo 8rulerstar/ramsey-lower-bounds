@@ -4,7 +4,7 @@
 
 Graphs and colourings that improve lower bounds for classical Ramsey numbers, with the constructions, their proofs and
 checkers you can run. Comparison values are from the dynamic survey *Small Ramsey Numbers* (S. P. Radziszowski, DS1
-rev. 18, 2026) or, where newer, the google-research ramsey_number_bounds repository.
+rev. 18, 2026) or, where newer, the google-research ramsey_number_bounds repository or jamesal1/ramsey_records.
 
 The repository also contains results of a different kind about (5,5)-graphs on 45 vertices, that is, graphs with no K5 and
 no independent 5-set: a computer-assisted proof that no strongly regular graph SRG(45,22,10,11) is a (5,5)-graph, and two
@@ -15,8 +15,9 @@ partial results (section "Nonexistence results"). None of them is a bound.
 - **R(7,16) >= 708** (DS1 rev. 18: 629) and **R(8,19) >= 1429** (1237), from theorem D (heptagon gluing).
 - **R(6,16) >= 454** (434), **R(7,17) >= 736** (729), **R(7,19) >= 919** (908), from triple gluing (theorem H); also R(7,18) >= 827 (797).
 - **R(8,18) >= 1134** (1133 in the earlier DG construction), using a common induced subgraph on 102 vertices.
+- **R(10,16) >= 1417** (1337 posted on 2026-12-06 in jamesal1/ramsey_records), **R(8,16) >= 914** (891, same source), **R(7,24) >= 1304** (1277, same source), **R(8,15) >= 877** (873), and in cells the survey does not list **R(7,23) >= 1265**, **R(8,23) >= 1695**, **R(8,27) >= 2505**, **R(8,28) >= 2547**: the layer theorems with new common parts ([`layer-gluing-sweep`](layer-gluing-sweep)).
 - In cells the survey does not list: **R(8,25) >= 2449** (2049 is the best value I could derive from published results),
-  from theorem D12; **R(7,20) >= 933** (931 from known results).
+  from theorem D12; **R(7,20) >= 933** (931 from known results; since superseded by R(7,20) >= 1009 in jamesal1/ramsey_records, 2026-12-06).
 
 ## Nonexistence results
 
@@ -56,22 +57,32 @@ folder has the statement and a written proof; the proofs have not yet been read 
 
 | bound | previous | graph | folder |
 |---|---|---|---|
+| R(10,16) >= 1417 | 1337 (jamesal1/ramsey_records, 2026-12-06) | 1416 vertices, theorem D1, T564 and a (9,8)-graph sharing 282 vertices | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(8,28) >= 2547 | not in DS1 rev. 18 (2514, best value I could derive) | 2546 vertices, seven-position layer, G218c and H204c | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(8,27) >= 2505 | not in DS1 rev. 18 (2483, best value I could derive) | 2504 vertices, twelve positions with two sides, G218c and H204c | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(8,23) >= 1695 | not in DS1 rev. 18 (1677, best value I could derive) | 1694 vertices, seven-position layer, H204 and a (7,5)-graph sharing 52 vertices | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(8,16) >= 914 | 891 (jamesal1/ramsey_records, 2026-12-06) | 913 vertices, four-position layer, H204 and a (7,4)-graph sharing 31 vertices | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(8,15) >= 877 | 873 | 876 vertices, four-position layer, H204 and a 20-vertex part of it | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(7,24) >= 1304 | 1277 (jamesal1/ramsey_records, 2026-12-06) | 1303 vertices, seven-position layer, G114c and P101c | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(7,23) >= 1265 | not in DS1 rev. 18 (1253, best value I could derive) | 1264 vertices, twelve positions with two sides, G114c and P101c | [`layer-gluing-sweep`](layer-gluing-sweep) |
 | R(8,25) >= 2449 | not in DS1 rev. 18 (2049, best value I could derive) | 2448 vertices, theorem D12, twelve copies of the 204-vertex (7,7)-graph H204 | [`twelve-copies`](twelve-copies) |
 | R(8,24) >= 1950 | outside DS1 rev. 18 Table IIa | 1949 vertices, seven-position layer over a 102-vertex common part | [`seven-position-gluing`](seven-position-gluing) |
 | R(8,20) >= 1459 | outside DS1 rev. 18 Table IIa | seven-position layer with H204 and a common 6-clique | [`seven-position-gluing`](seven-position-gluing) |
 | R(8,19) >= 1429 | 1237 | 1428 vertices, theorem D, three copies of H204c (the complement of H204) | [`seven-copies`](seven-copies) |
 | R(7,16) >= 708 | 629 | 707 vertices, theorem D, three copies of P(101) | [`seven-copies`](seven-copies) |
 | R(8,18) >= 1134 | [1133](general-gluing) | 1133 vertices, four-position layer with H204 and G113cone sharing 102 vertices | [`seven-position-gluing`](seven-position-gluing) |
-| R(7,20) >= 933 | not in DS1 rev. 18 (931 from known results) | 932 vertices, theorem H | [`triple-gluing`](triple-gluing) |
+| R(7,20) >= 933 (superseded: 1009 in jamesal1/ramsey_records, 2026-12-06) | not in DS1 rev. 18 (931 from known results) | 932 vertices, theorem H | [`triple-gluing`](triple-gluing) |
 | R(7,19) >= 919 | 908 | 918 vertices, theorem H | [`triple-gluing`](triple-gluing) |
 | R(7,18) >= 827 | 797 | 826 vertices, theorem P | [`triple-gluing`](triple-gluing) |
 | R(7,17) >= 736 | 729 | 735 vertices, theorem H | [`triple-gluing`](triple-gluing) |
 | R(6,16) >= 454 | 434 | 453 vertices, theorem H, three copies of P(101) | [`r6-16`](r6-16) |
-| R(5,21) >= 448 | 441 (447: Chrisbacher, 2026-11, not in DS1 rev. 18) | 447 vertices, Theorem 3 of Xu, Shao, Radziszowski (2011), full condition, with a 21-vertex common part found by search; independent side by that theorem and a short argument written out in the folder | [`r5-21`](r5-21) |
+| R(5,21) >= 448 (superseded: 449 in jamesal1/ramsey_records, 2026-12-01) | 441 (447: Chrisbacher, 2026-11, not in DS1 rev. 18) | 447 vertices, Theorem 3 of Xu, Shao, Radziszowski (2011), full condition, with a 21-vertex common part found by search; independent side by that theorem and a short argument written out in the folder | [`r5-21`](r5-21) |
 | R(7,12) >= 420 | 417 | 419 vertices, DS1 2.3.h with a newer input graph; independent side by direct search | [`r7-12`](r7-12) |
 | R(3,3,16) >= 293 | 291 (Table XIb) | 3-colouring of K_292 (DS1 6.2.g), all three colours checked by direct search | [`r3-3-16`](r3-3-16) |
 
 ## How the results are checked
+
+In [layer-gluing-sweep](layer-gluing-sweep), `check.sh` rebuilds the eight graphs (six without Tatarevic's source file, which is not included), certifies the independent side, checks the clique side structurally and repeats the checks with the code of the earlier folders. On my machine all eight graphs also passed a search for cliques of the forbidden size over all roots (logs not included; the checks above do not depend on it).
 
 In [seven-position-gluing](seven-position-gluing), the checker verifies both adjacency matrices against the construction, the two input graphs, the label colourings and the clique bound on three fibres. The 1133-vertex graph also passed a direct search for 8-cliques over all roots.
 
