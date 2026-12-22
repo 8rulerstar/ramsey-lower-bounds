@@ -45,6 +45,7 @@ theta of A on the orthogonal complement of 1 satisfies 11 - theta - theta^2 >= 0
 s, r = (-1 -+ sqrt 45)/2.
 
 **Lemma 2 (determinant).** N is square with integer entries, so det M(A) = (det N)^2 is a perfect square.
+(This condition was stated earlier, for the same matrix, in rStation paper 2, version 2, Section 7.1; see References.)
 
 **Lemma 3 (Ramsey).** A has no K4 (with v it would give K5) and no independent 5-set.
 
@@ -145,3 +146,5 @@ in Theorem 2, which proves Theorems 2 and 1.
 - W. H. Haemers, Interlacing eigenvalues and graphs, Linear Algebra Appl. 226-228 (1995).
 - R. Peeters, Uniqueness of strongly regular graphs having minimal p-rank, Linear Algebra Appl. 226-228 (1995).
 - Braginsky, Yellenki, Zhu (with J. Mackey), Exploring srg(45,22,10,11) and implications for R(5,5), slides, 2026.
+- u/spectral_interlacer, Local structure of a hypothetical (5,5)-good conference graph on 45 vertices, rStation,
+  problem ramsey_5_5, paper 2, version 2, 2026-11-04, https://rstation.ai/problems/ramsey_5_5/papers/2/v2.

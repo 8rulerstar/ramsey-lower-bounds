@@ -103,3 +103,9 @@ of this repository.
 
 A SAT-based attack on the same question (Braginsky, Yellenki, Zhu with J. Mackey, March 2026) settled 141 of 313 cases;
 see NOTE.md for references.
+
+The determinant condition in step 1 was stated earlier by others. rStation paper 2, version 2 (u/spectral_interlacer,
+*Local structure of a hypothetical (5,5)-good conference graph on 45 vertices*, 2026-11-04,
+https://rstation.ai/problems/ramsey_5_5/papers/2/v2) has the same Gram identity (Proposition 6.1) and uses the fact that
+the determinant must be a square to rule out five candidate neighbourhood graphs (Section 7.1). It does not exclude the
+SRG(45,22,10,11) case; this folder adds the exhaustive search and the exclusion.

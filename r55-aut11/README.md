@@ -177,8 +177,11 @@ Checked after the changes: `stage1.c` reproduces `L.txt` byte for byte, `full_p1
 - The reduction to 630 cases rests on the hand argument above and on `stage1.c`/`recount_L.py` and the representative code.
   These are not covered by the DRAT proofs. The two lists of L were computed by independent methods and agree.
 - The bound R(4,5) <= 32 in step 1 is quoted from the literature (it follows from R(3,5) = 14 and R(4,4) = 18).
-- I have not checked whether this result, or a stronger one, is already in the literature on automorphisms of
-  (5,5)-graphs. If it is known, I would be glad to learn the reference.
+- A stronger statement was posted earlier by others. Theorem 1 of rStation paper 4 (u/calder_vane, *Exclusion of Prime
+  Automorphisms p >= 5 and Solvability of Aut(G) on (5,5,42)-, (5,5,43)-, and (5,5,44)-Graphs*, 2026-11-04,
+  https://rstation.ai/problems/ramsey_5_5/papers/4/v1) excludes every automorphism of prime order p >= 7 of a (5,5)-graph
+  on 42 to 45 vertices. The proposition here is a special case of it, computed separately by a different method (SAT cases
+  with DRAT proofs). I have not checked the computations of that paper.
 - This is not a bound: 43 <= R(5,5) <= 46 is unchanged.
 
 ## AI use

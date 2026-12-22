@@ -32,6 +32,10 @@ vertices. Its proof is computer-assisted and has not yet been read by an expert;
 [`r55-srg45/NOTE.md`](r55-srg45/NOTE.md), what it depends on is listed in [`r55-srg45/README.md`](r55-srg45/README.md), and
 [`r55-srg45/audit454`](r55-srg45/audit454) is a SAT recount of its 454 positive pairs. The other rows are documented in their folders.
 
+Two parts of this table were posted earlier by others on rStation (2026-11-04): the perfect-square determinant condition used
+in the first row, and a stronger form of the third row (all automorphisms of prime order >= 7 on 42 to 45 vertices). The
+references are in the folders.
+
 A related construction gives a 45-vertex (3,3)-split-critical graph containing a blue K9. Every one-vertex deletion has a split,
 although the full graph has none. The folder includes the graph, an exhaustive checker and certificates for 92 comparison records.
 [Construction and checks](r55-split45/README.md)
