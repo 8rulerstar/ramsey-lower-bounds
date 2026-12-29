@@ -1,0 +1,9 @@
+K: read 313 pass 147
+B: read 546356 pass 450127
+margin K, 12 parts: 6.502e-04
+margin B: 5.536e-02
+margin B PSD: 2.652e-01
+margin wB: 5.536e-02
+margin wB PSD: 4.110e-03
+margin B, 13 parts: 5.695e-07
+smallest margin 5.695e-07

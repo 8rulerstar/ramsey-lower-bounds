@@ -15,7 +15,7 @@ The proof is computer-assisted. Statement, lemmas and proofs: [NOTE.md](NOTE.md)
 ## What the proof depends on
 
 - McKay's complete lists of (3,5,10)-graphs (313) and (4,4,11)-graphs (546,356).
-- An exhaustive gluing computation (912 CPU hours, the engine in `src/`), with a floating-point eigenvalue test
+- An exhaustive gluing computation (912 hours of solver time, the engine in `src/`), with a floating-point eigenvalue test
   whose tolerance is set to accept borderline cases, followed by an exact integer determinant test.
 - During the distributed run 60 result files were overwritten by partial copies and were resumed with the same engine;
   see NOTE.md, section 7.
@@ -44,7 +44,7 @@ The proof is computer-assisted. Statement, lemmas and proofs: [NOTE.md](NOTE.md)
 | pairs (K, B) processed | 6,313,538 | results/ledger.txt, results/jobs_summary.tsv |
 | gluings found (10-regular, no K4, no independent 5-set; first cone up to symmetry) | 1,030,818 | same |
 | window solutions | 799 | results/window_solutions.tsv |
-| CPU time of the gluing | 912 hours | results/ledger.txt |
+| solver time (elapsed time summed over pairs; the ledger labels it "cpu hours") | 912 hours | results/ledger.txt |
 | window solutions with perfect-square determinant | 0 (no zero determinant either) | results/window_solutions.tsv, results/window_check.txt |
 
 - [`audit454/`](audit454): a SAT recount, with a separately written encoder, of the 454 pairs that have window solutions. The ledger ends with "remaining 454 0". 137 pairs have replayable DRAT certificates; 317 rest on verified logs from 2026-11-20 whose proofs were not archived. The other 6,313,084 pairs are not checked here.
@@ -82,6 +82,8 @@ Notes on reproduction:
 - `data/`: K classes, filtered B lists, job lists, control instance, McKay's (3,5,10) list.
 - `results/`: ledger, per-job summary with checksums, all window solutions with exact determinants, cross-check logs.
 - `audit454/`: recount of the 454 positive pairs (encoder, ledgers, certificates).
+- `postchecks/`: three later checks (separate generation of the two input lists, margins of the floating-point filters,
+  comparison with the 52 graphs published by Han).
 
 ## AI assistance
 

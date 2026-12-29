@@ -1,0 +1,10 @@
+n=2 classes 2 (extensions 2)
+n=3 classes 3 (extensions 7)
+n=4 classes 7 (extensions 19)
+n=5 classes 13 (extensions 70)
+n=6 classes 32 (extensions 194)
+n=7 classes 71 (extensions 645)
+n=8 classes 179 (extensions 1657)
+n=9 classes 290 (extensions 3225)
+n=10 classes 313 (extensions 3169)
+  catalogue lines 313 distinct 313 symmetric difference 0

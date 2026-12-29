@@ -1,0 +1,18 @@
+n=2 classes 2 (extensions 2)
+n=3 classes 4 (extensions 8)
+n=4 classes 9 (extensions 30)
+n=5 classes 24 (extensions 130)
+n=6 classes 84 (extensions 602)
+n=7 classes 362 (extensions 3466)
+n=8 classes 2079 (extensions 21772)
+n=9 classes 14701 (extensions 159177)
+n=10 classes 103706 (extensions 1145170)
+n=11 classes 546356 (extensions 6260468)
+  catalogue lines 546356 distinct 546356 symmetric difference 0
+  e=24: 13695
+  e=25: 41553
+  e=26: 87361
+  e=27: 126742
+  e=28: 126742
+  e=29: 87361
+  e=30: 41553

@@ -89,7 +89,7 @@ and Radziszowski (1995). Every complete solution is tested for the window by Cho
 representatives under Aut(K) are used for the first cone.
 
 Jobs: data/jobs.txt (e(K) = 16, 18, 19; 1,555 jobs) and data/jobs_e15.txt (e(K) = 15; 68 jobs). In total 6,313,538
-pairs (K, B) were processed in 912 CPU hours, giving 1,030,818 gluings (counted with the first cone restricted to
+pairs (K, B) were processed in 912 hours of solver time (elapsed time summed over pairs), giving 1,030,818 gluings (counted with the first cone restricted to
 orbit representatives), of which 799 are window solutions. Per-job counts
 and checksums are in results/ledger.txt and results/jobs_summary.tsv.
 
@@ -105,12 +105,13 @@ in Theorem 2, which proves Theorems 2 and 1.
 
 - The filters were rebuilt from McKay's lists of (3,5,10)- and (4,4,11)-graphs and agree with the lists used
   (pipeline/01, 02); the job list is rebuilt by pipeline/03. The proof relies on the completeness of those lists.
+  Both lists were also generated separately, with the same result (postchecks/gen_catalogue.cpp).
 - Every worker ran a control instance (K = data/K/K_2.g6 against the 30 graphs of data/ctrl_B.g6) and compared
   solution counts and node counts with data/ctrl_expected.txt before starting. All 30 control pairs have no solution,
   so the control tests the search but not the output of solutions. A variant engine (src/glue_srg_inc.c, interlacing pruning
   by incremental Cholesky) was run on the first 400 pairs of 124 distinct jobs (126 runs, two jobs appear twice). For each run the list of
   per-pair window counts was compared with the original and agreed; the logs in results/crosscheck/ record the
-  per-job totals and the outcome. Only 4 of these jobs contain window solutions, so this cross-check mainly tests the
+  per-job totals and the outcome. Only 4 of these jobs have window solutions among their first 400 pairs (28 have some in the whole job), so this cross-check mainly tests the
   search, not the window test. It shares the input lists
   and most of the code, so it is a cross-check, not an independent implementation.
 - During the distributed run, 60 result files were overwritten by partial copies of themselves (a second worker
@@ -120,8 +121,9 @@ in Theorem 2, which proves Theorems 2 and 1.
   to a graph invariant. Each of them must reappear from every vertex whose neighbourhood has 15, 16, 18 or 19 edges;
   all 318 expected (graph, root class) pairs are present in the results and no unexpected one occurs. This tests the
   search on instances that do have solutions.
-- Floating point is used only in the window test of complete solutions, with tolerance on the accepting side; the
-  final decision on every window solution is the exact determinant.
+- Floating point is used in the eigenvalue filters for K and B (pipeline/01, 02) and in the window test of complete
+  solutions, with tolerance 1e-9 on the accepting side. Every eigenvalue used in the filters is at distance at least
+  5.6e-7 from its threshold (postchecks/filter_margins.py). The final decision on every window solution is the exact determinant.
 
 ## 8. Remarks
 
