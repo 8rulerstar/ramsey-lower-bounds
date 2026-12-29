@@ -12,14 +12,13 @@ partial results (section "Nonexistence results"). None of them is a bound.
 
 ## Main results (new lower bounds)
 
-Status checked on 2026-12-24. The comparison is not exhaustive: many bounds are being posted at the moment.
+Status checked on 2026-12-29. The comparison is not exhaustive: many bounds are being posted at the moment. I found no larger value for these three:
 
-- **R(7,16) >= 708** (DS1 rev. 18: 629) and **R(8,19) >= 1429** (1237), from theorem D (heptagon gluing).
-- **R(6,16) >= 454** (434) and **R(7,17) >= 736** (729), from triple gluing (theorem H); also R(7,18) >= 827 (797).
-- **R(8,18) >= 1134** (1133 in the earlier DG construction), using a common induced subgraph on 102 vertices.
-- **R(10,16) >= 1417** (1337 posted on 2026-12-06 in jamesal1/ramsey_records) and **R(8,15) >= 877** (873): the layer theorems with new common parts ([`layer-gluing-sweep`](layer-gluing-sweep)).
+- **R(8,19) >= 1429** (DS1 rev. 18: 1237), from theorem D (heptagon gluing).
+- **R(6,16) >= 454** (434), from triple gluing (theorem H).
+- **R(8,15) >= 877** (873), from a layer theorem with a new common part ([`layer-gluing-sweep`](layer-gluing-sweep)).
 
-Eleven other bounds from this repository have been improved by others. They are listed under "Bounds improved by others".
+Nineteen other bounds from this repository have been improved by others, eight of them since the last update of this page (2026-12-24). They are listed under "Bounds improved by others".
 
 ## Nonexistence results
 
@@ -63,34 +62,34 @@ folder has the statement and a written proof; the proofs have not yet been read 
 
 | bound | previous | graph | folder |
 |---|---|---|---|
-| R(10,16) >= 1417 | 1337 (jamesal1/ramsey_records, 2026-12-06) | 1416 vertices, theorem D1, T564 and a (9,8)-graph sharing 282 vertices | [`layer-gluing-sweep`](layer-gluing-sweep) |
 | R(8,15) >= 877 | 873 | 876 vertices, four-position layer, H204 and a 20-vertex part of it | [`layer-gluing-sweep`](layer-gluing-sweep) |
-| R(8,24) >= 1950 | outside DS1 rev. 18 Table IIa | 1949 vertices, seven-position layer over a 102-vertex common part | [`seven-position-gluing`](seven-position-gluing) |
-| R(8,20) >= 1459 | outside DS1 rev. 18 Table IIa | seven-position layer with H204 and a common 6-clique | [`seven-position-gluing`](seven-position-gluing) |
 | R(8,19) >= 1429 | 1237 | 1428 vertices, theorem D, three copies of H204c (the complement of H204) | [`seven-copies`](seven-copies) |
-| R(7,16) >= 708 | 629 | 707 vertices, theorem D, three copies of P(101) | [`seven-copies`](seven-copies) |
-| R(8,18) >= 1134 | [1133](general-gluing) | 1133 vertices, four-position layer with H204 and G113cone sharing 102 vertices | [`seven-position-gluing`](seven-position-gluing) |
-| R(7,18) >= 827 | 797 | 826 vertices, theorem P | [`triple-gluing`](triple-gluing) |
-| R(7,17) >= 736 | 729 | 735 vertices, theorem H | [`triple-gluing`](triple-gluing) |
 | R(6,16) >= 454 | 434 | 453 vertices, theorem H, three copies of P(101) | [`r6-16`](r6-16) |
-| R(7,12) >= 420 | 417 | 419 vertices, DS1 2.3.h with a newer input graph; independent side by direct search | [`r7-12`](r7-12) |
 
 ## Bounds improved by others
 
-These bounds are no longer the best known. The graphs and proofs stay in their folders. I took the newer values from the sources and did not check them myself. The entries of jamesal1/ramsey_records cited below, except R(8,16), are marked there as checked once. As far as I know, none of the sources is refereed.
+These bounds are no longer the best known. The graphs and proofs stay in their folders. I took the newer values from the sources. The only one I checked is R(7,12) >= 463: an exhaustive search on the published 462-vertex graph found no K7 and no independent set of size 12. The date is that of the source cited, not always that of the first improvement. The entries of jamesal1/ramsey_records cited below are marked there as checked once. As far as I know, none of the sources is refereed.
 
 | bound here | value before it | newer bound | source | date | folder |
 |---|---|---|---|---|---|
+| R(10,16) >= 1417 | 1337 (jamesal1/ramsey_records, 2026-12-06) | 1723 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(8,24) >= 1950 | outside DS1 rev. 18 Table IIa | 2269 | W. Mitchell, [10.5281/zenodo.25714642](https://doi.org/10.5281/zenodo.25714642) | 2026-12-28 | [`seven-position-gluing`](seven-position-gluing) |
+| R(8,20) >= 1459 | outside DS1 rev. 18 Table IIa | 1534 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`seven-position-gluing`](seven-position-gluing) |
+| R(8,18) >= 1134 | [1133](general-gluing) | 1261 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`seven-position-gluing`](seven-position-gluing) |
+| R(7,18) >= 827 | 797 | 1156 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`triple-gluing`](triple-gluing) |
+| R(7,17) >= 736 | 729 | 1051 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`triple-gluing`](triple-gluing) |
+| R(7,16) >= 708 | 629 | 925 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`seven-copies`](seven-copies) |
+| R(7,12) >= 420 | 417 | 463 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`r7-12`](r7-12) |
 | R(8,28) >= 2547 | 2514* | 3193, from R(8,26) >= 3193 | W. Mitchell, [10.5281/zenodo.25556813](https://doi.org/10.5281/zenodo.25556813) | 2026-12-23 | [`layer-gluing-sweep`](layer-gluing-sweep) |
 | R(8,27) >= 2505 | 2483* | 3193, from R(8,26) >= 3193 | W. Mitchell, [10.5281/zenodo.25556813](https://doi.org/10.5281/zenodo.25556813) | 2026-12-23 | [`layer-gluing-sweep`](layer-gluing-sweep) |
-| R(8,23) >= 1695 | 1677* | 1778 | [jamesal1/ramsey_records](https://github.com/jamesal1/ramsey_records) | 2026-12-18 | [`layer-gluing-sweep`](layer-gluing-sweep) |
-| R(8,16) >= 914 | 891 | 923 | [jamesal1/ramsey_records](https://github.com/jamesal1/ramsey_records) | 2026-12-17 | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(8,23) >= 1695 | 1677* | 2101 | W. Mitchell, [10.5281/zenodo.25714642](https://doi.org/10.5281/zenodo.25714642) | 2026-12-28 | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(8,16) >= 914 | 891 | 967 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`layer-gluing-sweep`](layer-gluing-sweep) |
 | R(7,24) >= 1304 | 1277 | 1763 | [jamesal1/ramsey_records](https://github.com/jamesal1/ramsey_records) | 2026-12-22 | [`layer-gluing-sweep`](layer-gluing-sweep) |
-| R(7,23) >= 1265 | 1253* | 1513, from R(7,22) >= 1501 and DS1 2.3.h | P. J. Chrisbacher, as reported by W. Mitchell, [10.5281/zenodo.25541918](https://doi.org/10.5281/zenodo.25541918) | 2026-12-18 | [`layer-gluing-sweep`](layer-gluing-sweep) |
+| R(7,23) >= 1265 | 1253* | 1639 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`layer-gluing-sweep`](layer-gluing-sweep) |
 | R(8,25) >= 2449 | 2049* | 2720 | [jamesal1/ramsey_records](https://github.com/jamesal1/ramsey_records) | 2026-12-19 | [`twelve-copies`](twelve-copies) |
-| R(7,20) >= 933 | 931* | 1033 | W. Mitchell, [10.5281/zenodo.25541918](https://doi.org/10.5281/zenodo.25541918); also [jamesal1/ramsey_records](https://github.com/jamesal1/ramsey_records) | 2026-12-22 | [`triple-gluing`](triple-gluing) |
-| R(7,19) >= 919 | 908 | 949 | W. Mitchell, [10.5281/zenodo.25541918](https://doi.org/10.5281/zenodo.25541918) | 2026-12-22 | [`triple-gluing`](triple-gluing) |
-| R(5,21) >= 448 | 441 (447: Chrisbacher) | 565 | [jamesal1/ramsey_records](https://github.com/jamesal1/ramsey_records) | 2026-12-21 | [`r5-21`](r5-21) |
+| R(7,20) >= 933 | 931* | 1366 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`triple-gluing`](triple-gluing) |
+| R(7,19) >= 919 | 908 | 1261 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`triple-gluing`](triple-gluing) |
+| R(5,21) >= 448 | 441 (447: Chrisbacher) | 589 | P. Vachharajani, [10.5281/zenodo.25695017](https://doi.org/10.5281/zenodo.25695017) | 2026-12-27 | [`r5-21`](r5-21) |
 | R(3,3,16) >= 293 | 291 | 361 | C. J. Beisel, [preprint](https://www.ramseygraphs.org/pdf/1/beisel-2026-multicolor-lower-bounds.pdf), Corollary 3 | 2026-11-29 | [`r3-3-16`](r3-3-16) |
 
 \* Not listed in DS1 rev. 18; the best value I could derive from published results.
